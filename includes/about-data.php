@@ -11,16 +11,20 @@ return array(
 	'my-story'         => array(
 		"Hi, I'm Jamie - a <strong>Junior WordPress Developer</strong> based in Warwickshire, England, specialising in <strong>developing custom themes and plugins from scratch</strong>.",
 		"I got into web development while studying Computing at college, learning through self-directed projects. Over time, I moved from React web development into a WordPress-focused stack, where I've been building custom themes, plugins and Gutenberg blocks using PHP, JavaScript, HTML and CSS.",
-		'I have experience with <strong>ACF, WooCommerce, RankMath</strong> and other key plugins used in real-world projects. I also have practical experience building and managing sites on platforms such as GoHighLevel and Framer, including setting up Google Analytics for tracking and reporting.',
+		'I have practical experience with <strong>ACF Pro, WooCommerce, RankMath</strong> and other key plugins used in real-world projects.',
 		'I design my projects in Figma and enjoy the problem-solving side of development, particularly <strong>performance and SEO optimisation</strong>.',
-		"I'm currently looking for a Junior WordPress Developer role where I can contribute to real client work and continue developing my skills.",
+		"Currently, I'm working as a web developer at POD Digital where I contribute to the development and maintenance of real client WordPress sites, working with ACF Pro and WooCommerce frequently.",
 	),
 
 	'past-work'        => array(
 		'items' => array(
 			array(
+				'role'  => 'Web Developer - POD Digital',
+				'dates' => 'May 2025 - Present',
+			),
+			array(
 				'role'  => 'Website Support - Nokomis',
-				'dates' => 'Jan 2024 - Present',
+				'dates' => 'Jan 2024 - May 2025',
 			),
 			array(
 				'role'  => 'Business Development Specialist - IntellPipe',

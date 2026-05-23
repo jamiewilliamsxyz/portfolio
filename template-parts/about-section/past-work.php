@@ -2,7 +2,7 @@
 
 <div class="jpt-observe">
 	<div class="jpt-about-subsection jpt-fade-in-left">
-		<h3>Past Work</h3>
+		<h3>Experience</h3>
 
 		<?php foreach ( $past_work['items'] as $item ) : ?>
 			<div class="jpt-about-subsection-content">
@@ -11,9 +11,10 @@
 			</div>
 		<?php endforeach; ?>
 
+		<!--
 		<a href="<?php echo esc_url( $past_work['link']['href'] ); ?>" target="_blank" rel="noopener" >
 			<?php echo esc_html( $past_work['link']['text'] ); ?>
 		</a>
+		-->
 	</div>
 </div>
-
