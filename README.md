@@ -27,12 +27,14 @@ The theme was designed from scratch in Figma and built using a classic WordPress
 ### 🗂️ Project CPT, Taxonomies & ACF Fields
 
 I created a custom `project` post type which is used for single project posts in `content.php` and project post cards in `front-page.php`. It's registered via ACF and exported to PHP.
+
 - **Technology Taxonomy:** A custom `jpt_technology` taxonomy is attached to project posts, making it simple to display each project's tech stack on the project cards (`card.php`) and single project posts (`content.php`). I get the terms with `get_the_terms()` and loop over them to render each technology name
 - **Project Field Group :** I created the project field group with a set of ACF fields, I register them in `acf.php`. They add structured data to each project: a release date, GitHub URL(s), live site URL and a WYSIWYG field for the project's main content. The fields are used across `card.php` and the single post `content.php`
 
 ### 🎬 Scroll Animations
 
 Scroll animations are used selectively to fit the site's aesthetic without being distracting. I used `IntersectionObserver` in `animate.js`, with two animation styles:
+
 - **Fade in left/fade out right:** This is applied to the subsections in the right-hand column of the About section
 - **Fade in up/fade out down:** This is applied to project cards on the front page and the info subsections in the single project post hero section
 
@@ -50,12 +52,15 @@ Animation classes are defined in `animations.css` and toggled in `animate.js`. I
 ## ⚠️ Challenges
 
 ### 🔤 Font Flickering
+
 The issue I had was a noticeable flickering during page load/reload. The solution to this was to self-host, inline and preload fonts. Instead of relying on externally hosting Google fonts, I moved to a self-hosted setup. The important fonts that are above the fold on the front page are preloaded.
 
 ### 👤 About Section Data
+
 The about section has 5 subsections, some having text, links, dates and titles, not just a simple text field. The WordPress Customizer would have been unnecessarily complex and the ACF repeater field is only available with the paid version. Therefore, I created `about-data.php` in `/includes`, which returns a structured PHP array of the about section content.
 
 I created a helper function in `helpers.php` which gets the about section data using the `static` keyword, so the data is only included once per request regardless of how many times the function is called:
+
 ```php
 function jpt_get_about_data( $key ) {
     static $data = null;
