@@ -12,7 +12,7 @@ function jpt_register_taxonomies() {
 			0 => 'jpt_project',
 		),
 		array(
-			'labels'            => array(
+			'labels'             => array(
 				'name'                       => 'Technologies',
 				'singular_name'              => 'Technology',
 				'menu_name'                  => 'Technologies',
@@ -35,14 +35,15 @@ function jpt_register_taxonomies() {
 				'item_link'                  => 'Technology Link',
 				'item_link_description'      => 'A link to a technology',
 			),
-			'description'       => 'Technologies and tools used in a project',
-			'public'            => true,
-			'show_in_menu'      => true,
-			'show_in_nav_menus' => false,
-			'show_in_rest'      => true,
-			'show_tagcloud'     => false,
-			'show_admin_column' => true,
-			'rewrite'           => false,
+			'description'        => 'Technologies and tools used in a project',
+			'public'             => true,
+			'publicly_queryable' => false,
+			'show_in_menu'       => true,
+			'show_in_nav_menus'  => false,
+			'show_in_rest'       => true,
+			'show_tagcloud'      => false,
+			'show_admin_column'  => true,
+			'rewrite'            => false,
 		)
 	);
 }
