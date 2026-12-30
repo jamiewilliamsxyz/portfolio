@@ -5,161 +5,46 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_action( 'wp_head', 'jpt_setup_fonts', 1 );
 
+function jpt_get_fonts() {
+	$fonts = array(
+		array( 'Playfair Display', 'normal', '500 600', 'playfair-display/PlayfairDisplay.woff2' ),
+		array( 'Playfair Display', 'italic', '500 600', 'playfair-display/PlayfairDisplay-Italic.woff2' ),
+		array( 'Source Sans 3', 'normal', '400 600', 'source-sans-3/SourceSans3.woff2' ),
+		array( 'Source Sans 3', 'italic', '400 600', 'source-sans-3/SourceSans3-Italic.woff2' ),
+		array( 'Source Sans 3', 'normal', '400 600', 'source-sans-3/SourceSans3-Arrows.woff2', 'U+2190, U+2192, U+2197' ),
+	);
+
+	if ( is_singular() && ! is_front_page() ) {
+		$fonts[] = array( 'Source Code Pro', 'normal', '400 600', 'source-code-pro/SourceCodePro.woff2' );
+		$fonts[] = array( 'Source Code Pro', 'italic', '400 600', 'source-code-pro/SourceCodePro-Italic.woff2' );
+	}
+
+	return $fonts;
+}
+
 function jpt_setup_fonts() {
-	$template_uri = get_template_directory_uri();
+	$fonts_uri = get_template_directory_uri() . '/assets/fonts/';
 
 	// Inline Fonts
 	?>
 	<style>
-		/* Playfair Display */
-		@font-face {
-			font-family: "Playfair Display";
-			font-style: normal;
-			font-weight: 500;
-			font-display: swap;
-			src: url("<?php echo $template_uri; ?>/assets/fonts/playfair-display/PlayfairDisplay-Medium.woff2") format("woff2");
-		}
-
-		@font-face {
-			font-family: "Playfair Display";
-			font-style: italic;
-			font-weight: 500;
-			font-display: swap;
-			src: url("<?php echo $template_uri; ?>/assets/fonts/playfair-display/PlayfairDisplay-MediumItalic.woff2") format("woff2");
-		}
-
-		@font-face {
-			font-family: "Playfair Display";
-			font-style: normal;
-			font-weight: 600;
-			font-display: swap;
-			src: url("<?php echo $template_uri; ?>/assets/fonts/playfair-display/PlayfairDisplay-SemiBold.woff2") format("woff2");
-		}
-
-		@font-face {
-			font-family: "Playfair Display";
-			font-style: italic;
-			font-weight: 600;
-			font-display: swap;
-			src: url("<?php echo $template_uri; ?>/assets/fonts/playfair-display/PlayfairDisplay-SemiBoldItalic.woff2") format("woff2");
-		}
-
-		/* Source Sans 3 */
-		@font-face {
-			font-family: "Source Sans 3";
-			font-style: normal;
-			font-weight: 400;
-			font-display: swap;
-			src: url("<?php echo $template_uri; ?>/assets/fonts/source-sans-3/SourceSans3-Regular.woff2") format("woff2");
-		}
-
-		@font-face {
-			font-family: "Source Sans 3";
-			font-style: italic;
-			font-weight: 400;
-			font-display: swap;
-			src: url("<?php echo $template_uri; ?>/assets/fonts/source-sans-3/SourceSans3-Italic.woff2") format("woff2");
-		}
-
-		@font-face {
-			font-family: "Source Sans 3";
-			font-style: normal;
-			font-weight: 500;
-			font-display: swap;
-			src: url("<?php echo $template_uri; ?>/assets/fonts/source-sans-3/SourceSans3-Medium.woff2") format("woff2");
-		}
-
-		@font-face {
-			font-family: "Source Sans 3";
-			font-style: italic;
-			font-weight: 500;
-			font-display: swap;
-			src: url("<?php echo $template_uri; ?>/assets/fonts/source-sans-3/SourceSans3-MediumItalic.woff2") format("woff2");
-		}
-
-		@font-face {
-			font-family: "Source Sans 3";
-			font-style: normal;
-			font-weight: 600;
-			font-display: swap;
-			src: url("<?php echo $template_uri; ?>/assets/fonts/source-sans-3/SourceSans3-SemiBold.woff2") format("woff2");
-		}
-
-		@font-face {
-			font-family: "Source Sans 3";
-			font-style: italic;
-			font-weight: 600;
-			font-display: swap;
-			src: url("<?php echo $template_uri; ?>/assets/fonts/source-sans-3/SourceSans3-SemiBoldItalic.woff2") format("woff2");
-		}
+		<?php foreach ( jpt_get_fonts() as $font ) : ?>
+			@font-face {
+				font-family: "<?php echo esc_html( $font[0] ); ?>";
+				font-style: <?php echo esc_html( $font[1] ); ?>;
+				font-weight: <?php echo esc_html( $font[2] ); ?>;
+				font-display: swap;
+				src: url("<?php echo esc_url( $fonts_uri . $font[3] ); ?>") format("woff2");
+				<?php if ( isset( $font[4] ) ) : ?>
+					unicode-range: <?php echo esc_html( $font[4] ); ?>;
+				<?php endif; ?>
+			}
+		<?php endforeach; ?>
 	</style>
 	<?php
 
-	if ( is_singular( 'jpt_project' ) ) {
-		?>
-		<style>
-			/* Source Code Pro */
-			@font-face {
-				font-family: "Source Code Pro";
-				font-style: normal;
-				font-weight: 400;
-				font-display: swap;
-				src: url("<?php echo $template_uri; ?>/assets/fonts/source-code-pro/SourceCodePro-Regular.woff2") format("woff2");
-			}
-
-			@font-face {
-				font-family: "Source Code Pro";
-				font-style: italic;
-				font-weight: 400;
-				font-display: swap;
-				src: url("<?php echo $template_uri; ?>/assets/fonts/source-code-pro/SourceCodePro-Italic.woff2") format("woff2");
-			}
-
-			@font-face {
-				font-family: "Source Code Pro";
-				font-style: normal;
-				font-weight: 500;
-				font-display: swap;
-				src: url("<?php echo $template_uri; ?>/assets/fonts/source-code-pro/SourceCodePro-Medium.woff2") format("woff2");
-			}
-
-			@font-face {
-				font-family: "Source Code Pro";
-				font-style: italic;
-				font-weight: 500;
-				font-display: swap;
-				src: url("<?php echo $template_uri; ?>/assets/fonts/source-code-pro/SourceCodePro-MediumItalic.woff2") format("woff2");
-			}
-
-			@font-face {
-				font-family: "Source Code Pro";
-				font-style: normal;
-				font-weight: 600;
-				font-display: swap;
-				src: url("<?php echo $template_uri; ?>/assets/fonts/source-code-pro/SourceCodePro-SemiBold.woff2") format("woff2");
-			}
-
-			@font-face {
-				font-family: "Source Code Pro";
-				font-style: italic;
-				font-weight: 600;
-				font-display: swap;
-				src: url("<?php echo $template_uri; ?>/assets/fonts/source-code-pro/SourceCodePro-SemiBoldItalic.woff2") format("woff2");
-			}
-		</style>
-		<?php
-	}
-
 	// Preload Important Fonts
-	$fonts = array(
-		'/assets/fonts/source-sans-3/SourceSans3-Regular.woff2',
-		'/assets/fonts/source-sans-3/SourceSans3-Medium.woff2',
-		'/assets/fonts/source-sans-3/SourceSans3-SemiBold.woff2',
-		'/assets/fonts/playfair-display/PlayfairDisplay-Medium.woff2',
-		'/assets/fonts/playfair-display/PlayfairDisplay-SemiBold.woff2',
-	);
-
-	foreach ( $fonts as $font ) {
-		echo '<link rel="preload" href="' . $template_uri . $font . '" as="font" type="font/woff2" crossorigin>';
+	foreach ( array( 'source-sans-3/SourceSans3.woff2', 'playfair-display/PlayfairDisplay.woff2' ) as $font ) {
+		printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>', esc_url( $fonts_uri . $font ) );
 	}
 }
