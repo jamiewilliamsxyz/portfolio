@@ -95,7 +95,7 @@ function jpt_setup_fonts() {
 	</style>
 	<?php
 
-	if ( is_singular() ) {
+	if ( is_singular( 'jpt_project' ) ) {
 		?>
 		<style>
 			/* Source Code Pro */

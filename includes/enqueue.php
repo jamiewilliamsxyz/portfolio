@@ -3,6 +3,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+remove_action( 'wp_enqueue_scripts', 'wp_enqueue_global_styles' );
+remove_action( 'wp_footer', 'wp_enqueue_global_styles', 1 );
 add_action( 'wp_enqueue_scripts', 'jpt_enqueue_scripts' );
 
 function jpt_asset_version( $path ) {
@@ -15,7 +17,6 @@ function jpt_enqueue_scripts() {
 	// Dequeue Gutenberg Styles
 	wp_dequeue_style( 'wp-block-library' );
 	wp_dequeue_style( 'wp-block-library-theme' );
-	wp_dequeue_style( 'global-styles' );
 
 	// CSS Styles
 	wp_enqueue_style(
@@ -77,7 +78,7 @@ function jpt_enqueue_scripts() {
 		);
 	}
 
-	if ( is_singular() ) {
+	if ( is_singular( 'jpt_project' ) ) {
 		wp_enqueue_style(
 			'jpt-single-css',
 			$template_uri . '/assets/css/pages/single.css',
