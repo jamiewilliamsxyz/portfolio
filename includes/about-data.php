@@ -9,9 +9,9 @@ if ( ! is_front_page() ) {
 
 return array(
 	'my-story'         => array(
-		"Hi, I'm Jamie - a <strong>Junior WordPress Developer</strong> based in Warwickshire, England, specialising in <strong>developing custom themes and plugins from scratch</strong>.",
+		"Hi, I'm Jamie - a <strong>WordPress Developer</strong> based in Warwickshire, England, specialising in <strong>developing custom themes and plugins from scratch</strong>.",
 		"I got into web development while studying Computing at college, learning through self-directed projects. Over time, I moved from React web development into a WordPress-focused stack, where I've been building custom themes, plugins and Gutenberg blocks using PHP, JavaScript, HTML and CSS.",
-		'I have practical experience with <strong>ACF Pro, WooCommerce, RankMath</strong> and other key plugins used in real-world projects.',
+		'I have practical experience with <strong>ACF Pro, WooCommerce, Yoast SEO</strong> and other key plugins used in real-world projects.',
 		'I design my projects in Figma and enjoy the problem-solving side of development, particularly <strong>performance and SEO optimisation</strong>.',
 		"Currently, I'm working as a web developer at POD Digital where I contribute to the development and maintenance of real client WordPress sites, working with ACF Pro and WooCommerce frequently.",
 	),
@@ -20,11 +20,11 @@ return array(
 		'items' => array(
 			array(
 				'role'  => 'Web Developer - POD Digital',
-				'dates' => 'May 2025 - Present',
+				'dates' => 'May 2026 - Present',
 			),
 			array(
 				'role'  => 'Website Support - Nokomis',
-				'dates' => 'Jan 2024 - May 2025',
+				'dates' => 'Jan 2024 - May 2026',
 			),
 			array(
 				'role'  => 'Business Development Specialist - IntellPipe',
@@ -80,7 +80,7 @@ return array(
 		'Tailwind',
 		'ACF',
 		'WooCommerce',
-		'Elementor',
+		'Claude Code',
 		'React',
 		'Git/GitHub',
 		'Figma',
