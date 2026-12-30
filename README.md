@@ -31,6 +31,15 @@ I created a custom `project` post type which is used for single project posts in
 - **Technology Taxonomy:** A custom `jpt_technology` taxonomy is attached to project posts, making it simple to display each project's tech stack on the project cards (`card.php`) and single project posts (`content.php`). I get the terms with `get_the_terms()` and loop over them to render each technology name
 - **Project Field Group :** I created the project field group with a set of ACF fields, I register them in `acf.php`. They add structured data to each project: a release date, GitHub URL(s), live site URL and a WYSIWYG field for the project's main content. The fields are used across `card.php` and the single post `content.php`
 
+### 🎛️ Editable Content & Colours
+
+I can update the site from the WordPress admin without editing code. Everything is kept where WordPress users would expect to find it:
+
+- **Home Page:** The about section content is edited on the Home page itself, using a group of ACF fields registered in `acf.php`
+- **Customizer:** I added colour pickers and footer text to the Customizer in `customizer.php`, next to the built-in site title, tagline, logo and menu options. Changes can be previewed before they're published, and the colours are output as CSS variables
+
+Saving also clears the page cache in `cache.php`, so changes show up straight away.
+
 ### 🎬 Scroll Animations
 
 Scroll animations are used selectively to fit the site's aesthetic without being distracting. I used `IntersectionObserver` in `animate.js`, with two animation styles:
@@ -38,13 +47,13 @@ Scroll animations are used selectively to fit the site's aesthetic without being
 - **Fade in left/fade out right:** This is applied to the subsections in the right-hand column of the About section
 - **Fade in up/fade out down:** This is applied to project cards on the front page and the info subsections in the single project post hero section
 
-Animation classes are defined in `animations.css` and toggled in `animate.js`. I used `@media (prefers-reduced-motion: reduce)` which disables all animations for users who prefer reduced motion, in line with accessibility best practices
+Animation classes are defined in `animations.css` and toggled in `animate.js`. I wrapped them in `@media (scripting: enabled) and (prefers-reduced-motion: no-preference)`. This means users who prefer reduced motion don't get any animations, and the content is still visible if JavaScript is turned off
 
 ### 📈 Performance Optimisations
 
-- **Self-Hosted Fonts:** Fonts are self-hosted instead of being loaded from Google Fonts. This removes a third-party request. Only the weights and styles used on the theme have been downloaded which avoids unnecessary bloat
+- **Self-Hosted Fonts:** Fonts are self-hosted instead of being loaded from Google Fonts. This removes a third-party request. I use variable fonts that only include Latin characters, so one small file covers every weight. This reduced the fonts loaded on the front page from around 430 KB to under 70 KB
 - **Font Inlining & Preloading:** To prevent font flickering on load, all the fonts are inlined and the important fonts are preloaded
-- **Conditional Enqueuing:** Styles and scripts are only loaded where needed. For example, certain stylesheets are enqueued conditionally based on the current PHP template and the mono font is only inlined on singular project posts (where it's only used)
+- **Conditional Enqueuing:** Styles and scripts are only loaded where needed. For example, certain stylesheets are enqueued conditionally based on the current PHP template and the mono font is only inlined on project posts and standard pages (where code can appear)
 - **Dequeuing Gutenberg Styles:** WordPress ships block editor styles that I didn't need since I developed a classic theme. Therefore, I dequeued them to reduce unnecessary bloat
 - **Enqueued Stylesheets > `@import`:** Instead of importing all styles into `main.css` with `@import` (which has known performance issues), I enqueued each stylesheet in `enqueue.php`
 - **Cache Busting:** Each stylesheet and script uses its last modified time as its version with `filemtime()`. Browsers can cache the files for a long time, but visitors still get the latest version whenever I change one
@@ -58,23 +67,19 @@ The issue I had was a noticeable flickering during page load/reload. The solutio
 
 ### 👤 About Section Data
 
-The about section has 5 subsections, some having text, links, dates and titles, not just a simple text field. The WordPress Customizer would have been unnecessarily complex and the ACF repeater field is only available with the paid version. Therefore, I created `about-data.php` in `/includes`, which returns a structured PHP array of the about section content.
+The about section has 5 subsections, some having text, links, dates and titles, not just a simple text field. The ACF repeater field is only available with the paid version, so I originally kept the content in a PHP array. It worked, but I had to edit code and deploy the theme just to add a new skill.
 
-I created a helper function in `helpers.php` which gets the about section data using the `static` keyword, so the data is only included once per request regardless of how many times the function is called:
+I moved the content into ACF fields on the Home page. Instead of a repeater, each list is a textarea with one entry per line, such as `Title | Dates | Link`. This keeps everything on one screen, and I can reorder entries by moving a line.
+
+I created a helper function in `helpers.php` which turns a textarea field into an array of lines and skips any empty ones:
 
 ```php
-function jpt_get_about_data( $key ) {
-    static $data = null;
-
-    if ( null === $data ) {
-        $data = include get_template_directory() . '/includes/about-data.php';
-    }
-
-    return $data[ $key ] ?? null;
+function jpt_get_lines( $field ) {
+    return array_filter( array_map( 'trim', explode( "\n", (string) get_field( $field ) ) ) );
 }
 ```
 
-This keeps the data easy to update. If I wanted to add a new skill or certification, I can just add a value to the array.
+The experience, certifications and education sections all use `list.php`, which splits each line into its title, dates and optional link. The skills section uses the same helper function.
 
 ### 🖼️ Image Performance & Flickering
 
@@ -82,13 +87,13 @@ Project post thumbnails flickered on page load/reload, this was an issue because
 
 ### ⚙️ Maintainability & Reusability
 
-The theme is structured in a maintainable way to remain easy to work with during development. `functions.php` uses `require_once` for each `/includes` file, instead of `functions.php` becoming one giant file. I've added reusable helper functions and template parts to avoid repetition. For example, I have `card.php` and `thumbnail.php` template parts which are reused when needed.
+The theme is structured in a maintainable way to remain easy to work with during development. `functions.php` uses `require_once` for each `/includes` file, instead of `functions.php` becoming one giant file. I've added reusable helper functions and template parts to avoid repetition. For example, `list.php` is one template part which is reused for the experience, certifications and education sections.
 
-The CSS is also structured. The `/css/base` folder has the styles that are used across the theme. It contains: `global.css`, `typography.css`, `variables.css` and `animations.css`. By keeping these separate from page-specific styles makes it easy to maintain consistency. For example, I created a reusable `.jpt-subtext` class defined in `typography.css` and it's used wherever that text style is needed.
+The CSS is also structured. The `/css/base` folder has the styles that are used across the theme. It contains: `global.css`, `typography.css`, `variables.css`, `animations.css` and `content.css`. By keeping these separate from page-specific styles makes it easy to maintain consistency. For example, I created a reusable `.jpt-subtext` class defined in `typography.css` and it's used wherever that text style is needed.
 
 ### 🧩 Avoiding Unnecessary Complexity
 
-Since this is a theme for my personal portfolio site and not a client project, I intentionally left out some WordPress features to avoid overengineering and unnecessary bloat. Internationalisation, Customizer and block theme features were left out. There would be no real benefit integrating these. I prioritised a clean codebase focused only on what the site required.
+Since this is a theme for my personal portfolio site and not a client project, I intentionally left out some WordPress features to avoid overengineering and unnecessary bloat. Internationalisation and block theme features were left out. There would be no real benefit integrating these. I also kept headings, fonts, text sizes and layout in the code, since they rarely change. I prioritised a clean codebase focused only on what the site required.
 
 ## 📸 Screenshots
 
