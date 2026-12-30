@@ -47,6 +47,7 @@ Animation classes are defined in `animations.css` and toggled in `animate.js`. I
 - **Conditional Enqueuing:**: Styles and scripts are only loaded where needed. For example, certain stylesheets are enqueued conditionally based on the current PHP template and the mono font is only inlined on singular project posts (where it's only used)
 - **Dequeuing Gutenberg Styles:** WordPress ships block editor styles that I didn't need since I developed a classic theme. Therefore, I dequeued them to reduce unnecessary bloat
 - **Enqueued Stylesheets > `@import`:** Instead of importing all styles into `main.css` with `@import` (which has known performance issues), I enqueued each stylesheet in `enqueue.php`
+- **Cache Busting:** Each stylesheet and script uses its last modified time as its version with `filemtime()`. Browsers can cache the files for a long time, but visitors still get the latest version whenever I change one
 - **Image Optimisation:** I converted PNGs to WebPs, this reduces file sizes. Post thumbnails use `loading="eager"`, `fetchpriority="high"` and `decoding="sync"` to prioritise loading since it's above the fold
 
 ## ⚠️ Challenges
