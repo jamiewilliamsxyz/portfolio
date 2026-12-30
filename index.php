@@ -1,22 +1,20 @@
-<?php
-get_header();
-
-$projects = jpt_get_projects() ?? null;
-?>
+<?php get_header(); ?>
 
 <main>
-	<?php if ( $projects->have_posts() ) : ?>
-		<section>
-			<div>
-				<?php
-				while ( $projects->have_posts() ) :
-					$projects->the_post();
-					get_template_part( 'template-parts/project/card' );
-				endwhile;
-				wp_reset_postdata();
-				?>
-			</div>
-		</section>
+	<?php if ( have_posts() ) : ?>
+		<?php
+		while ( have_posts() ) :
+			the_post();
+			?>
+			<article>
+				<h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
+				<?php the_excerpt(); ?>
+			</article>
+			<?php
+		endwhile;
+		?>
+	<?php else : ?>
+		<p>Nothing found.</p>
 	<?php endif; ?>
 </main>
 

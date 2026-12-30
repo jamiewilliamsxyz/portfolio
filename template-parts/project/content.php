@@ -5,17 +5,6 @@ $github_url   = get_field( 'jpt_github_url' );
 $github_url_2 = get_field( 'jpt_github_url_2' );
 $live_url     = get_field( 'jpt_live_url' );
 $content      = get_field( 'jpt_content' );
-
-function jpt_project_link( $url, $text ) {
-	if ( ! $url ) {
-		return;
-	}
-	?>
-	<a href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener">
-		<?php echo esc_html( $text ); ?>
-	</a>
-	<?php
-}
 ?>
 
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'jpt-post' ); ?>>
@@ -31,11 +20,13 @@ function jpt_project_link( $url, $text ) {
 		</div>
 
 		<?php
-		get_template_part(
-			'template-parts/project/thumbnail',
-			null,
+		the_post_thumbnail(
+			'full',
 			array(
-				'class' => 'jpt-project-thumb-mobile',
+				'class'         => 'jpt-project-thumb',
+				'loading'       => 'eager',
+				'fetchpriority' => 'high',
+				'decoding'      => 'sync',
 			)
 		);
 		?>
@@ -43,18 +34,17 @@ function jpt_project_link( $url, $text ) {
 		<div class="jpt-project-info">
 			<div class="jpt-observe">
 				<div class="jpt-project-info-block jpt-fade-in-up">
-					<h3>Description</h3>
-					<p><?php the_excerpt(); ?></p>
+					<h2>Description</h2>
+					<?php the_excerpt(); ?>
 				</div>
 			</div>
-
 
 			<?php
 			if ( ! is_wp_error( $tech_stack ) && ! empty( $tech_stack ) ) :
 				?>
 				<div class="jpt-observe">
 					<div class="jpt-project-info-block jpt-fade-in-up">
-						<h3>Tech Stack</h3>
+						<h2>Tech Stack</h2>
 
 						<ul class="jpt-project-tech">
 							<?php foreach ( $tech_stack as $tech ) : ?>
@@ -69,30 +59,20 @@ function jpt_project_link( $url, $text ) {
 
 			<div class="jpt-observe">
 				<div class="jpt-project-info-block jpt-fade-in-up">
-					<h3>Links</h3>
+					<h2>Links</h2>
 					<?php
-					jpt_project_link( $live_url, 'Live Site ↗' );
-					jpt_project_link( $github_url, 'GitHub ↗' );
-					jpt_project_link( $github_url_2, 'GitHub 2 ↗' );
+					jpt_print_link( $live_url, 'Live Site ↗' );
+					jpt_print_link( $github_url, 'GitHub ↗' );
+					jpt_print_link( $github_url_2, 'GitHub 2 ↗' );
 					?>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<?php
-	get_template_part(
-		'template-parts/project/thumbnail',
-		null,
-		array(
-			'class' => 'jpt-project-thumb-desktop',
-		)
-	);
-	?>
-
 	<hr />
 
-	<section class="jpt-project-content">
+	<section class="jpt-rich-text">
 		<div><?php echo wp_kses_post( $content ); ?></div>
 	</section>
 </article>

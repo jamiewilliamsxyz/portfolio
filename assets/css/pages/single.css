@@ -13,7 +13,7 @@
 .jpt-post img {
   border: solid 1px var(--jpt-colour-muted);
   border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(59, 82, 164, 0.1);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--jpt-colour-link) 10%, transparent);
 }
 
 .jpt-post-hero {
@@ -27,12 +27,7 @@
   cursor: pointer;
 }
 
-.jpt-project-thumb-desktop {
-  display: none;
-}
-
-.jpt-project-thumb-mobile,
-.jpt-project-thumb-desktop {
+.jpt-project-thumb {
   width: 100%;
   height: auto;
 }
@@ -44,8 +39,11 @@
   gap: 2rem;
 }
 
-.jpt-project-info-block h3 {
+.jpt-project-info-block h2 {
   margin-bottom: 0.5rem;
+  color: var(--jpt-colour-subheading);
+  font-family: var(--jpt-font-body);
+  font-size: 1.275rem;
 }
 
 .jpt-project-info-block a {
@@ -69,88 +67,10 @@
   column-gap: 0.6rem;
 }
 
-.jpt-project-content hr {
-  margin: 3rem 0;
-}
-
-.jpt-project-content h2 {
-  margin-bottom: 1.75rem;
-}
-
-.jpt-project-content h3 {
-  margin-bottom: 0.65rem;
-  margin-top: 2.15rem;
-}
-
-.jpt-project-content p,
-.jpt-project-content ul,
-.jpt-project-content ol {
-  margin-bottom: 1rem;
-}
-
-.jpt-project-content li {
-  margin-bottom: 0.5rem;
-}
-
-.jpt-project-content li:last-child {
-  margin-bottom: 0;
-}
-
-.jpt-project-content ul {
-  list-style: disc;
-}
-
-.jpt-project-content ol {
-  list-style: decimal;
-}
-
-.jpt-project-content ul,
-.jpt-project-content ol {
-  padding-left: 2rem;
-}
-
-.jpt-project-content a {
-  font-size: 1.15rem;
-}
-
-.jpt-project-content a {
-  transition: opacity 175ms ease;
-
-  &:hover {
-    background-size: 0;
-    opacity: 0.7;
-  }
-
-  &:active {
-    opacity: 0.5;
-  }
-}
-
-.jpt-project-content pre {
-  overflow-x: auto;
-}
-
-.jpt-project-content .wp-caption {
-  max-width: fit-content;
-  margin-bottom: 2rem;
-}
-
-.jpt-project-content .wp-caption img {
-  height: fit-content;
-}
-
-.jpt-project-content .wp-caption-text {
-  margin-top: 1rem;
-  text-align: center;
-}
-
 @media (min-width: 800px) {
-  .jpt-project-thumb-desktop {
-    display: block;
-  }
-
-  .jpt-project-thumb-mobile {
-    display: none;
+  .jpt-project-thumb {
+    order: 1;
+    margin-top: 1.5rem;
   }
 
   .jpt-project-info {
