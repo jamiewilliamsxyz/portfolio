@@ -5,8 +5,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_action( 'wp_enqueue_scripts', 'jpt_enqueue_scripts' );
 
+function jpt_asset_version( $path ) {
+	return filemtime( get_template_directory() . $path );
+}
+
 function jpt_enqueue_scripts() {
-	$version      = wp_get_theme()->get( 'Version' );
 	$template_uri = get_template_directory_uri();
 
 	// Dequeue Gutenberg Styles
@@ -19,49 +22,49 @@ function jpt_enqueue_scripts() {
 		'jpt-style-css',
 		get_stylesheet_uri(),
 		array(),
-		$version
+		jpt_asset_version( '/style.css' )
 	);
 
 	wp_enqueue_style(
 		'jpt-global-css',
 		$template_uri . '/assets/css/base/global.css',
 		array(),
-		$version
+		jpt_asset_version( '/assets/css/base/global.css' )
 	);
 
 	wp_enqueue_style(
 		'jpt-variables-css',
 		$template_uri . '/assets/css/base/variables.css',
 		array(),
-		$version
+		jpt_asset_version( '/assets/css/base/variables.css' )
 	);
 
 	wp_enqueue_style(
 		'jpt-typography-css',
 		$template_uri . '/assets/css/base/typography.css',
 		array(),
-		$version
+		jpt_asset_version( '/assets/css/base/typography.css' )
 	);
 
 	wp_enqueue_style(
 		'jpt-animations-css',
 		$template_uri . '/assets/css/base/animations.css',
 		array(),
-		$version
+		jpt_asset_version( '/assets/css/base/animations.css' )
 	);
 
 	wp_enqueue_style(
 		'jpt-header-css',
 		$template_uri . '/assets/css/layout/header.css',
 		array(),
-		$version
+		jpt_asset_version( '/assets/css/layout/header.css' )
 	);
 
 	wp_enqueue_style(
 		'jpt-footer-css',
 		$template_uri . '/assets/css/layout/footer.css',
 		array(),
-		$version
+		jpt_asset_version( '/assets/css/layout/footer.css' )
 	);
 
 	// Page Styles
@@ -70,7 +73,7 @@ function jpt_enqueue_scripts() {
 			'jpt-front-page-css',
 			$template_uri . '/assets/css/pages/front-page.css',
 			array(),
-			$version
+			jpt_asset_version( '/assets/css/pages/front-page.css' )
 		);
 	}
 
@@ -79,7 +82,7 @@ function jpt_enqueue_scripts() {
 			'jpt-single-css',
 			$template_uri . '/assets/css/pages/single.css',
 			array(),
-			$version
+			jpt_asset_version( '/assets/css/pages/single.css' )
 		);
 	}
 
@@ -88,7 +91,7 @@ function jpt_enqueue_scripts() {
 			'jpt-404-css',
 			$template_uri . '/assets/css/pages/404.css',
 			array(),
-			$version
+			jpt_asset_version( '/assets/css/pages/404.css' )
 		);
 	}
 
@@ -97,7 +100,7 @@ function jpt_enqueue_scripts() {
 		'jpt-animate-js',
 		$template_uri . '/assets/js/animate.js',
 		array(),
-		$version,
+		jpt_asset_version( '/assets/js/animate.js' ),
 		true // Remove if animations are delayed on page load
 	);
 }
