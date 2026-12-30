@@ -126,6 +126,10 @@
   }
 }
 
+.jpt-project-content pre {
+  overflow-x: auto;
+}
+
 .jpt-project-content .wp-caption {
   max-width: fit-content;
   margin-bottom: 2rem;
