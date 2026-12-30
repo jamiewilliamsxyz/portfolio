@@ -29,6 +29,7 @@ yarn-error.log*
 .claude/
 CLAUDE.md
 .docs/
+wp-cli.yml
 
 # Database dumps never belong in the repo
 *.sql
