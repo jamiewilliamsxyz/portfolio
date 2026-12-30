@@ -51,6 +51,7 @@ function jpt_register_post_types() {
 				1 => 'thumbnail',
 				2 => 'custom-fields',
 				3 => 'excerpt',
+				4 => 'page-attributes',
 			),
 			'rewrite'             => array(
 				'slug'       => 'projects',
