@@ -13,7 +13,7 @@ $tech_stack = get_the_terms( get_the_ID(), 'jpt_technology' );
 			<?php endif; ?>
 		</div>
 
-		<p><?php the_excerpt(); ?></p>
+		<?php the_excerpt(); ?>
 
 		<?php
 		if ( ! is_wp_error( $tech_stack ) && ! empty( $tech_stack ) ) :

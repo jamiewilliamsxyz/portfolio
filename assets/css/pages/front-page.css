@@ -83,6 +83,10 @@
   gap: 0.375rem;
 }
 
+.jpt-card-content-wrapper > p {
+  margin: 0.375rem 0;
+}
+
 .jpt-card:first-child {
   padding-top: 0;
 }
