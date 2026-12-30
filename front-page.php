@@ -1,7 +1,7 @@
 <?php
 get_header();
 
-$projects = jpt_get_projects() ?? null;
+$projects = jpt_get_projects();
 ?>
 
 <main class="jpt-front-page">
@@ -13,9 +13,23 @@ $projects = jpt_get_projects() ?? null;
 			<hr class="jpt-divider-mobile" />
 			<div class="jpt-about-col">
 				<?php
-				get_template_part( 'template-parts/about-section/past-work' );
-				get_template_part( 'template-parts/about-section/certifications' );
-				get_template_part( 'template-parts/about-section/education' );
+				$lists = array(
+					'jpt_experience'     => 'Experience',
+					'jpt_certifications' => 'Certifications',
+					'jpt_education'      => 'Education',
+				);
+
+				foreach ( $lists as $field => $heading ) {
+					get_template_part(
+						'template-parts/about-section/list',
+						null,
+						array(
+							'field'   => $field,
+							'heading' => $heading,
+						)
+					);
+				}
+
 				get_template_part( 'template-parts/about-section/skills-and-tools' );
 				?>
 			</div>

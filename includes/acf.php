@@ -4,6 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 add_action( 'acf/include_fields', 'jpt_add_fields' );
+add_filter( 'use_block_editor_for_post', 'jpt_disable_home_block_editor', 10, 2 );
 
 function jpt_add_fields() {
 	if ( ! function_exists( 'acf_add_local_field_group' ) ) {
@@ -135,4 +136,79 @@ function jpt_add_fields() {
 			'ai_description'        => '',
 		)
 	);
+
+	acf_add_local_field_group(
+		array(
+			'key'            => 'group_jpt_home',
+			'title'          => 'About Section',
+			'fields'         => array(
+				array(
+					'key'          => 'field_jpt_story',
+					'label'        => 'My Story',
+					'name'         => 'jpt_story',
+					'type'         => 'wysiwyg',
+					'toolbar'      => 'basic',
+					'media_upload' => 0,
+				),
+				array(
+					'key'          => 'field_jpt_experience',
+					'label'        => 'Experience',
+					'name'         => 'jpt_experience',
+					'type'         => 'textarea',
+					'instructions' => 'Title | Dates | Link',
+					'rows'         => 5,
+				),
+				array(
+					'key'   => 'field_jpt_experience_link',
+					'label' => 'Experience Link',
+					'name'  => 'jpt_experience_link',
+					'type'  => 'link',
+				),
+				array(
+					'key'          => 'field_jpt_certifications',
+					'label'        => 'Certifications',
+					'name'         => 'jpt_certifications',
+					'type'         => 'textarea',
+					'instructions' => 'Title | Dates | Link',
+					'rows'         => 5,
+				),
+				array(
+					'key'   => 'field_jpt_certifications_link',
+					'label' => 'Certifications Link',
+					'name'  => 'jpt_certifications_link',
+					'type'  => 'link',
+				),
+				array(
+					'key'          => 'field_jpt_education',
+					'label'        => 'Education',
+					'name'         => 'jpt_education',
+					'type'         => 'textarea',
+					'instructions' => 'Title | Dates | Link',
+					'rows'         => 3,
+				),
+				array(
+					'key'   => 'field_jpt_skills',
+					'label' => 'Skills & Tools',
+					'name'  => 'jpt_skills',
+					'type'  => 'textarea',
+					'rows'  => 12,
+				),
+			),
+			'location'       => array(
+				array(
+					array(
+						'param'    => 'page_type',
+						'operator' => '==',
+						'value'    => 'front_page',
+					),
+				),
+			),
+			'hide_on_screen' => array( 'the_content' ),
+		)
+	);
+}
+
+// Use the classic editor for the Home page, as its content is in fields
+function jpt_disable_home_block_editor( $use_block_editor, $post ) {
+	return (int) get_option( 'page_on_front' ) === $post->ID ? false : $use_block_editor;
 }

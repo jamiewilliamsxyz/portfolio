@@ -1,15 +1,10 @@
 :root {
-  /* Colours */
-  --jpt-colour-bg: #fafafa;
-  --jpt-colour-secondary-bg: #e5e5e5;
-  --jpt-colour-heading: #262626;
-  --jpt-colour-subheading: #404040;
-  --jpt-colour-text: #525252;
-  --jpt-colour-subtext: #737373;
-  --jpt-colour-muted: #a3a3a3;
-  --jpt-colour-subdivider: #d1d1d1;
-  --jpt-colour-link: #3b52a4;
-  --jpt-colour-link-underline: #3b52a4cc;
+  /* Colours - the rest are printed by includes/customizer.php */
+  --jpt-colour-link-underline: color-mix(
+    in srgb,
+    var(--jpt-colour-link) 80%,
+    transparent
+  );
 
   /* Layout */
   --jpt-max-width: 832px;
