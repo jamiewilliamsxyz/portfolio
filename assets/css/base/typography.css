@@ -72,7 +72,7 @@ li {
 
 h1,
 h2,
-.jpt-header-title {
+.jpt-header-name {
   color: var(--jpt-colour-heading);
   font-family: var(--jpt-font-heading);
 }
@@ -80,14 +80,14 @@ h2,
 h1,
 h2,
 h3,
-.jpt-header-title,
+.jpt-header-name,
 .wp-caption-text {
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
 h1,
-.jpt-header-title {
+.jpt-header-name {
   font-weight: 600;
 }
 

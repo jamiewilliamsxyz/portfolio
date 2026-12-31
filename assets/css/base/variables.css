@@ -9,6 +9,7 @@
   /* Layout */
   --jpt-max-width: 1024px;
   --jpt-reading-width: 42rem;
+  --jpt-header-height: 4rem;
 
   /* Fonts */
   --jpt-font-heading: "Playfair Display", serif;

@@ -4,6 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 add_action( 'after_setup_theme', 'jpt_setup_theme' );
+add_filter( 'nav_menu_item_id', '__return_empty_string' );
 
 function jpt_setup_theme() {
 	// Add Theme Support
@@ -13,8 +14,8 @@ function jpt_setup_theme() {
 	add_theme_support(
 		'custom-logo',
 		array(
-			'height'               => 272,
-			'width'                => 272,
+			'height'               => 544,
+			'width'                => 544,
 			'flex-width'           => true,
 			'unlink-homepage-logo' => true,
 		)
@@ -24,7 +25,7 @@ function jpt_setup_theme() {
 	register_nav_menus(
 		array(
 			'jpt-header-menu' => 'Header Menu Location',
-			'jpt-footer-menu' => 'Footer Menu Location',
+			'jpt-footer-menu' => 'Contact Links (Intro and Footer)',
 		)
 	);
 }

@@ -6,24 +6,21 @@
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
-	<header id="top">
-		<?php if ( has_custom_logo() ) : ?>
-			<div class="jpt-header-img-container"><?php the_custom_logo(); ?></div>
-		<?php endif; ?>
+	<header>
+		<a class="jpt-header-brand" href="<?php echo esc_url( is_front_page() ? '#top' : home_url( '/' ) ); ?>">
+			<?php
+			echo wp_get_attachment_image(
+				get_theme_mod( 'custom_logo' ),
+				'thumbnail',
+				false,
+				array(
+					'alt'   => '',
+					'sizes' => '36px',
+				)
+			);
+			?>
+			<span class="jpt-header-name"><?php bloginfo( 'name' ); ?> <span class="jpt-heading-emoji" aria-hidden="true">💻</span></span>
+		</a>
 
-		<div class="jpt-header-col">
-			<?php if ( is_front_page() ) : ?>
-				<h1><?php bloginfo( 'name' ); ?> <span class="jpt-heading-emoji" aria-hidden="true">💻</span></h1>
-				<p class="jpt-header-tagline"><?php bloginfo( 'description' ); ?></p>
-				<?php if ( get_field( 'jpt_intro' ) ) : ?>
-					<p class="jpt-header-intro"><?php echo esc_html( get_field( 'jpt_intro' ) ); ?></p>
-				<?php endif; ?>
-			<?php else : ?>
-				<p class="jpt-header-title"><?php bloginfo( 'name' ); ?> <span class="jpt-heading-emoji" aria-hidden="true">💻</span></p>
-				<p><?php bloginfo( 'description' ); ?></p>
-			<?php endif; ?>
-		</div>
-
-		<nav class="jpt-header-nav" aria-label="Main"><?php jpt_print_menu( 'jpt-header-menu' ); ?></nav>
+		<nav aria-label="Main"><?php jpt_print_menu( 'jpt-header-menu' ); ?></nav>
 	</header>
-	<hr />

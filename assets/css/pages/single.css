@@ -224,7 +224,7 @@
 
   .jpt-project-details {
     position: sticky;
-    top: 2rem;
+    top: calc(var(--jpt-header-height) + 2rem);
     align-self: start;
   }
 

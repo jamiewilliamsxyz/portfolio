@@ -1,5 +1,5 @@
 		<hr />
-		<footer>
+		<footer id="contact">
 			<div class="jpt-footer-col">
 				<h2 class="jpt-footer-title"><?php echo esc_html( get_theme_mod( 'jpt_footer_title' ) ); ?></h2>
 				<p><?php echo esc_html( get_theme_mod( 'jpt_footer_text' ) ); ?></p>

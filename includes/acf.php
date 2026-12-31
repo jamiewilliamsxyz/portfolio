@@ -146,9 +146,10 @@ function jpt_add_fields() {
 					'key'          => 'field_jpt_intro',
 					'label'        => 'Intro',
 					'name'         => 'jpt_intro',
-					'type'         => 'textarea',
+					'type'         => 'wysiwyg',
 					'instructions' => 'Shown under the tagline at the top of the page',
-					'rows'         => 2,
+					'toolbar'      => 'basic',
+					'media_upload' => 0,
 				),
 				array(
 					'key'          => 'field_jpt_story',

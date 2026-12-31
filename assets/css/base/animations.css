@@ -13,6 +13,41 @@
   }
 }
 
+/* Header */
+header {
+  view-transition-name: jpt-header;
+}
+
+@supports (animation-timeline: scroll()) {
+  .home header,
+  .home .jpt-header-brand {
+    animation: linear both;
+    animation-timeline: scroll();
+    animation-range: 7rem 11rem;
+  }
+
+  .home header {
+    animation-name: jpt-show-border;
+  }
+
+  .home .jpt-header-brand {
+    animation-name: jpt-show-brand;
+  }
+}
+
+@keyframes jpt-show-border {
+  from {
+    border-color: transparent;
+  }
+}
+
+@keyframes jpt-show-brand {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 /* Page Transitions */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
