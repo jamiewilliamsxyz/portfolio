@@ -1,9 +1,6 @@
 <?php
 $tech_stack   = get_the_terms( get_the_ID(), 'jpt_technology' );
 $date         = get_field( 'jpt_date' );
-$github_url   = get_field( 'jpt_github_url' );
-$github_url_2 = get_field( 'jpt_github_url_2' );
-$live_url     = get_field( 'jpt_live_url' );
 $next_project = jpt_get_next_project();
 
 list( $content, $headings ) = jpt_get_project_content();
@@ -20,6 +17,7 @@ list( $content, $headings ) = jpt_get_project_content();
 		<?php endif; ?>
 
 		<div class="jpt-project-intro"><?php the_excerpt(); ?></div>
+		<div class="jpt-project-top-links"><?php get_template_part( 'template-parts/project/links' ); ?></div>
 	</div>
 
 	<?php
@@ -40,11 +38,7 @@ list( $content, $headings ) = jpt_get_project_content();
 		<aside class="jpt-project-details">
 			<div class="jpt-project-links">
 				<h2>Links</h2>
-				<?php
-				jpt_print_link( $live_url, 'Live Site' );
-				jpt_print_link( $github_url, 'GitHub' );
-				jpt_print_link( $github_url_2, 'GitHub 2' );
-				?>
+				<?php get_template_part( 'template-parts/project/links' ); ?>
 			</div>
 
 			<?php if ( ! is_wp_error( $tech_stack ) && ! empty( $tech_stack ) ) : ?>
