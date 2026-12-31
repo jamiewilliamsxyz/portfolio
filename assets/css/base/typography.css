@@ -47,8 +47,8 @@ a {
 
 /* Links that open in a new tab */
 a[target="_blank"]::after {
-  content: "\00a0↗";
-  content: "\00a0↗" / " (opens in a new tab)";
+  content: "\00a0\2197";
+  content: "\00a0\2197" / " (opens in a new tab)";
 }
 
 p,
