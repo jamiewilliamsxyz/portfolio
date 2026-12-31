@@ -31,7 +31,6 @@ function jpt_enqueue_scripts() {
 	wp_dequeue_style( 'wp-block-library-theme' );
 
 	// CSS Styles
-	jpt_enqueue_style( 'jpt-style-css', '/style.css' );
 	jpt_enqueue_style( 'jpt-global-css', '/assets/css/base/global.css' );
 	jpt_enqueue_style( 'jpt-variables-css', '/assets/css/base/variables.css' );
 	jpt_enqueue_style( 'jpt-typography-css', '/assets/css/base/typography.css' );
