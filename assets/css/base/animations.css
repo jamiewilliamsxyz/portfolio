@@ -19,19 +19,10 @@ header {
 }
 
 @supports (animation-timeline: scroll()) {
-  .home header,
-  .home .jpt-header-brand {
-    animation: linear both;
-    animation-timeline: scroll();
-    animation-range: 7rem 11rem;
-  }
-
   .home header {
-    animation-name: jpt-show-border;
-  }
-
-  .home .jpt-header-brand {
-    animation-name: jpt-show-brand;
+    animation: jpt-show-border linear both;
+    animation-timeline: scroll();
+    animation-range: 0 2rem;
   }
 }
 
@@ -41,10 +32,21 @@ header {
   }
 }
 
-@keyframes jpt-show-brand {
-  from {
+@media screen and (scripting: enabled) {
+  .home .jpt-header-brand {
+    transition: 250ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition-property: opacity, transform, visibility;
+  }
+
+  .home .jpt-header-brand:not(.jpt-brand-visible) {
     opacity: 0;
     visibility: hidden;
+  }
+}
+
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .home .jpt-header-brand:not(.jpt-brand-visible) {
+    transform: translateY(6px);
   }
 }
 
