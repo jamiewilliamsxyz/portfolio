@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// Get Lines From A Textarea Field
+// Get lines from a textarea field
 function jpt_get_lines( $field ) {
 	return array_filter( array_map( 'trim', explode( "\n", (string) get_field( $field ) ) ) );
 }
@@ -31,7 +31,7 @@ function jpt_get_next_project() {
 	return $projects[ ( $position + 1 ) % count( $projects ) ];
 }
 
-// Get Project Content And Headings
+// Get project content and headings
 function jpt_get_project_content() {
 	$headings = array();
 	$content  = preg_replace_callback(
@@ -48,14 +48,22 @@ function jpt_get_project_content() {
 		(string) get_field( 'jpt_content' )
 	);
 
-	// Link Screenshots To Full Size Images
+	// Link screenshots to full size images
 	$content = preg_replace(
 		'/(<div[^>]*class="wp-caption[^>]*>\s*)(<img[^>]*src="([^"]+)"[^>]*>)/',
 		'$1<a href="$3">$2</a>',
 		$content
 	);
 
-	return array( $content, $headings );
+	// Lazy load screenshots at the size they're shown
+	$images = new WP_HTML_Tag_Processor( $content );
+
+	while ( $images->next_tag( 'img' ) ) {
+		$images->set_attribute( 'loading', 'lazy' );
+		$images->set_attribute( 'sizes', '(min-width: 800px) 324px, calc(100vw - 4rem)' );
+	}
+
+	return array( $images->get_updated_html(), $headings );
 }
 
 // Print Menu

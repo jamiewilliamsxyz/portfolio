@@ -4,6 +4,13 @@ $date         = get_field( 'jpt_date' );
 $next_project = jpt_get_next_project();
 
 list( $content, $headings ) = jpt_get_project_content();
+
+$allowed_html         = wp_kses_allowed_html( 'post' );
+$allowed_html['img'] += array(
+	'srcset'   => true,
+	'sizes'    => true,
+	'decoding' => true,
+);
 ?>
 
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'jpt-post' ); ?>>
@@ -66,7 +73,7 @@ list( $content, $headings ) = jpt_get_project_content();
 			<?php endif; ?>
 		</aside>
 
-		<div class="jpt-rich-text jpt-project-content"><?php echo wp_kses_post( $content ); ?></div>
+		<div class="jpt-rich-text jpt-project-content"><?php echo wp_kses( $content, $allowed_html ); ?></div>
 	</div>
 
 	<hr />
