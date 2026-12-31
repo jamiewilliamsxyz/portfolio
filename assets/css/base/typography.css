@@ -34,7 +34,7 @@ a {
   }
 }
 
-/* Links Among Text */
+/* Links among text */
 .jpt-rich-text a,
 .jpt-my-story-content a {
   font-size: inherit;
@@ -45,7 +45,7 @@ a {
   }
 }
 
-/* Links That Open In A New Tab */
+/* Links that open in a new tab */
 a[target="_blank"]::after {
   content: "\00a0↗";
   content: "\00a0↗" / " (opens in a new tab)";
