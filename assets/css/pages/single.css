@@ -89,6 +89,7 @@
 .jpt-project-content .wp-caption a {
   display: block;
   background: none;
+  cursor: zoom-in;
 }
 
 .jpt-project-content .wp-caption img {
@@ -109,11 +110,6 @@
   grid-template-columns: 1fr 8rem;
   align-items: center;
   gap: 1.5rem;
-  background: none;
-
-  &:hover {
-    opacity: 0.7;
-  }
 }
 
 .jpt-next-project-title {
@@ -124,11 +120,95 @@
 }
 
 .jpt-next-project img {
-  width: 100%;
-  height: auto;
+  border: none;
+  border-radius: 0;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
   object-position: top;
+}
+
+/* Lightbox */
+.jpt-lightbox {
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: none;
+  background-color: var(--jpt-colour-heading);
+  color: var(--jpt-colour-bg);
+  overscroll-behavior: contain;
+}
+
+.jpt-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.jpt-lightbox-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+}
+
+.jpt-lightbox-bar p {
+  flex: 1;
+  line-height: 1.2;
+}
+
+.jpt-lightbox-count {
+  margin-left: 0.5rem;
+  color: var(--jpt-colour-subdivider);
+  white-space: nowrap;
+}
+
+.jpt-lightbox button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--jpt-colour-subtext);
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    border-color: currentcolor;
+  }
+}
+
+.jpt-lightbox :focus-visible {
+  outline-color: currentcolor;
+  outline-offset: -2px;
+}
+
+.jpt-lightbox-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding: 0 1rem 1rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.jpt-lightbox-stage img {
+  max-height: 100%;
+  margin: auto;
+  border: none;
+}
+
+.jpt-lightbox-stage .jpt-lightbox-tall {
+  max-width: min(100%, var(--jpt-max-width));
+  max-height: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jpt-lightbox {
+    transition: opacity 175ms ease;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
 }
 
 @media (min-width: 800px) {

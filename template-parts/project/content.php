@@ -41,9 +41,9 @@ list( $content, $headings ) = jpt_get_project_content();
 			<div class="jpt-project-links">
 				<h2>Links</h2>
 				<?php
-				jpt_print_link( $live_url, 'Live Site ↗' );
-				jpt_print_link( $github_url, 'GitHub ↗' );
-				jpt_print_link( $github_url_2, 'GitHub 2 ↗' );
+				jpt_print_link( $live_url, 'Live Site' );
+				jpt_print_link( $github_url, 'GitHub' );
+				jpt_print_link( $github_url_2, 'GitHub 2' );
 				?>
 			</div>
 
@@ -77,21 +77,38 @@ list( $content, $headings ) = jpt_get_project_content();
 
 	<hr />
 
-	<a class="jpt-next-project" href="<?php the_permalink( $next_project ); ?>">
+	<nav class="jpt-next-project jpt-block-link" aria-label="Next project">
 		<div>
 			<p class="jpt-subtext">Next project</p>
-			<p class="jpt-next-project-title"><?php echo esc_html( get_the_title( $next_project ) ); ?></p>
+			<p class="jpt-next-project-title">
+				<a href="<?php the_permalink( $next_project ); ?>"><?php echo esc_html( get_the_title( $next_project ) ); ?></a>
+			</p>
 		</div>
-		<?php
-		echo get_the_post_thumbnail(
-			$next_project,
-			'medium_large',
-			array(
-				'alt'     => '',
-				'loading' => 'lazy',
-				'sizes'   => '(min-width: 800px) 256px, 128px',
-			)
-		);
-		?>
-	</a>
+		<div class="jpt-block-link-img">
+			<?php
+			echo get_the_post_thumbnail(
+				$next_project,
+				'medium_large',
+				array(
+					'alt'     => '',
+					'loading' => 'lazy',
+					'sizes'   => '(min-width: 800px) 256px, 128px',
+				)
+			);
+			?>
+		</div>
+	</nav>
+
+	<dialog class="jpt-lightbox" aria-labelledby="jpt-lightbox-caption">
+		<div class="jpt-lightbox-bar">
+			<p aria-live="polite">
+				<span id="jpt-lightbox-caption"></span>
+				<span class="jpt-lightbox-count"></span>
+			</p>
+			<button type="button" data-step="-1" aria-label="Previous screenshot">←</button>
+			<button type="button" data-step="1" aria-label="Next screenshot">→</button>
+			<form method="dialog"><button aria-label="Close">✕</button></form>
+		</div>
+		<div class="jpt-lightbox-stage" role="group" aria-labelledby="jpt-lightbox-caption" tabindex="0" autofocus></div>
+	</dialog>
 </article>

@@ -15,6 +15,16 @@ function jpt_enqueue_style( $handle, $path ) {
 	wp_enqueue_style( $handle, get_template_directory_uri() . $path, array(), jpt_asset_version( $path ) );
 }
 
+function jpt_enqueue_script( $handle, $path ) {
+	wp_enqueue_script(
+		$handle,
+		get_template_directory_uri() . $path,
+		array(),
+		jpt_asset_version( $path ),
+		true // Remove if animations are delayed on page load
+	);
+}
+
 function jpt_enqueue_scripts() {
 	// Dequeue Gutenberg Styles
 	wp_dequeue_style( 'wp-block-library' );
@@ -46,12 +56,8 @@ function jpt_enqueue_scripts() {
 
 	// JavaScript
 	if ( is_front_page() ) {
-		wp_enqueue_script(
-			'jpt-animate-js',
-			get_template_directory_uri() . '/assets/js/animate.js',
-			array(),
-			jpt_asset_version( '/assets/js/animate.js' ),
-			true // Remove if animations are delayed on page load
-		);
+		jpt_enqueue_script( 'jpt-animate-js', '/assets/js/animate.js' );
+	} elseif ( is_singular( 'jpt_project' ) ) {
+		jpt_enqueue_script( 'jpt-lightbox-js', '/assets/js/lightbox.js' );
 	}
 }
