@@ -45,11 +45,13 @@ function jpt_enqueue_scripts() {
 	}
 
 	// JavaScript
-	wp_enqueue_script(
-		'jpt-animate-js',
-		get_template_directory_uri() . '/assets/js/animate.js',
-		array(),
-		jpt_asset_version( '/assets/js/animate.js' ),
-		true // Remove if animations are delayed on page load
-	);
+	if ( is_front_page() ) {
+		wp_enqueue_script(
+			'jpt-animate-js',
+			get_template_directory_uri() . '/assets/js/animate.js',
+			array(),
+			jpt_asset_version( '/assets/js/animate.js' ),
+			true // Remove if animations are delayed on page load
+		);
+	}
 }

@@ -6,14 +6,12 @@ if ( ! $skills ) {
 }
 ?>
 
-<div class="jpt-observe">
-	<div class="jpt-about-subsection jpt-fade-in-left">
-		<h3>Skills &amp; Tools</h3>
+<div class="jpt-about-subsection">
+	<h3>Skills &amp; Tools</h3>
 
-		<ul class="jpt-skills-and-tools">
-			<?php foreach ( $skills as $skill ) : ?>
-				<li><?php echo esc_html( $skill ); ?></li>
-			<?php endforeach; ?>
-		</ul>
-	</div>
+	<ul class="jpt-inline-list">
+		<?php foreach ( $skills as $skill ) : ?>
+			<li><?php echo esc_html( $skill ); ?></li>
+		<?php endforeach; ?>
+	</ul>
 </div>

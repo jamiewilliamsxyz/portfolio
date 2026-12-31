@@ -3,16 +3,14 @@
 		(entries) => {
 			// Runs when observed elements enter/leave the viewport
 			entries.forEach((entry) => {
-				const animatedEl = entry.target.querySelector(
-					".jpt-fade-in-up, .jpt-fade-in-left",
-				);
-
-				if (animatedEl) {
-					animatedEl.classList.toggle(
-						"jpt-in-view",
-						entry.isIntersecting,
-					);
+				if (!entry.isIntersecting) {
+					return;
 				}
+
+				entry.target
+					.querySelector(".jpt-fade-in-up")
+					.classList.add("jpt-in-view");
+				observer.unobserve(entry.target);
 			});
 		},
 		{ rootMargin: "-60px 0px -60px 0px" },

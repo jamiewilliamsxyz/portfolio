@@ -5,12 +5,33 @@ $projects = jpt_get_projects();
 ?>
 
 <main class="jpt-front-page">
-	<section>
-		<h2>About Me <span class="jpt-heading-emoji">👨‍💻</span></h2>
+	<?php if ( $projects->have_posts() ) : ?>
+		<section id="projects">
+			<h2>Projects</h2>
+
+			<div class="jpt-projects">
+				<?php
+				while ( $projects->have_posts() ) :
+					$projects->the_post();
+					get_template_part( 'template-parts/project/card', null, array( 'position' => $projects->current_post ) );
+				endwhile;
+				wp_reset_postdata();
+				?>
+			</div>
+		</section>
+		<hr />
+	<?php endif; ?>
+
+	<section id="about">
+		<h2>About Me</h2>
 
 		<div class="jpt-about-container">
-			<?php get_template_part( 'template-parts/about-section/my-story' ); ?>
-			<hr class="jpt-divider-mobile" />
+			<div class="jpt-about-col">
+				<?php
+				get_template_part( 'template-parts/about-section/my-story' );
+				get_template_part( 'template-parts/about-section/skills-and-tools' );
+				?>
+			</div>
 			<div class="jpt-about-col">
 				<?php
 				$lists = array(
@@ -29,29 +50,10 @@ $projects = jpt_get_projects();
 						)
 					);
 				}
-
-				get_template_part( 'template-parts/about-section/skills-and-tools' );
 				?>
 			</div>
 		</div>
 	</section>
-
-	<?php if ( $projects->have_posts() ) : ?>
-		<hr />
-		<section>
-			<h2>Projects <span class="jpt-heading-emoji">📂</span></h2>
-
-			<div>
-				<?php
-				while ( $projects->have_posts() ) :
-					$projects->the_post();
-					get_template_part( 'template-parts/project/card' );
-				endwhile;
-				wp_reset_postdata();
-				?>
-			</div>
-		</section>
-	<?php endif; ?>
 </main>
 
 <?php get_footer(); ?>
