@@ -53,13 +53,13 @@ Each project page is built from the same post data in `content.php`:
 
 ### 🔗 Links
 
-I use three link styles, so it's always clear what can be clicked:
+I use three main link styles, so it's clear what can be clicked:
 
 - **Text Links:** Links among text are always underlined
 - **Menu Links:** Links in menus and lists are underlined on hover, since their position already shows that they're links
 - **Block Links:** Project cards are clickable as a whole, using one link that's stretched over the card. This means screen readers only read out the project title as the link
 
-Links that open in a new tab end with an arrow. It's added in `typography.css` to any link with `target="_blank"`, with alternative text for screen readers.
+Most links that open in a new tab end with an arrow. It's added in `typography.css` to links with `target="_blank"`, with alternative text for screen readers.
 
 ### 🎬 Animations & Page Transitions
 
