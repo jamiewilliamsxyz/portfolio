@@ -5,9 +5,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_action( 'after_setup_theme', 'jpt_setup_theme' );
 
-// Remove Menu Item IDs, As The Menu Is Used Twice
-add_filter( 'nav_menu_item_id', '__return_empty_string' );
-
 function jpt_setup_theme() {
 	// Add Theme Support
 	add_theme_support( 'menus' );
@@ -23,10 +20,11 @@ function jpt_setup_theme() {
 		)
 	);
 
-	// Register Menu
+	// Register Menus
 	register_nav_menus(
 		array(
 			'jpt-header-menu' => 'Header Menu Location',
+			'jpt-footer-menu' => 'Footer Menu Location',
 		)
 	);
 }

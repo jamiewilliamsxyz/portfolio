@@ -59,10 +59,10 @@ function jpt_get_project_content() {
 }
 
 // Print Menu
-function jpt_print_menu() {
+function jpt_print_menu( $location ) {
 	wp_nav_menu(
 		array(
-			'theme_location' => 'jpt-header-menu',
+			'theme_location' => $location,
 			'menu_class'     => 'jpt-menu',
 			'fallback_cb'    => false,
 			'container'      => false,
@@ -76,8 +76,6 @@ function jpt_print_link( $url, $text ) {
 		return;
 	}
 	?>
-	<a href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener">
-		<?php echo esc_html( $text ); ?>
-	</a>
+	<a href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $text ); ?></a>
 	<?php
 }

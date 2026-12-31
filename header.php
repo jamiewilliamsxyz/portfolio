@@ -24,6 +24,6 @@
 			<?php endif; ?>
 		</div>
 
-		<nav class="jpt-header-nav" aria-label="Main"><?php jpt_print_menu(); ?></nav>
+		<nav class="jpt-header-nav" aria-label="Main"><?php jpt_print_menu( 'jpt-header-menu' ); ?></nav>
 	</header>
 	<hr />
