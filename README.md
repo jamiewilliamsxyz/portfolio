@@ -35,19 +35,29 @@ I created a custom `project` post type which is used for single project posts in
 
 I can update the site from the WordPress admin without editing code. Everything is kept where WordPress users would expect to find it:
 
-- **Home Page:** The about section content is edited on the Home page itself, using a group of ACF fields registered in `acf.php`
+- **Home Page:** The intro and about section content are edited on the Home page itself, using a group of ACF fields registered in `acf.php`
 - **Customizer:** I added colour pickers and footer text to the Customizer in `customizer.php`, next to the built-in site title, tagline, logo and menu options. Changes can be previewed before they're published, and the colours are output as CSS variables
 
 Saving also clears the page cache in `cache.php`, so changes show up straight away.
 
-### 🎬 Scroll Animations
+### 🖼️ Project-First Layout
 
-Scroll animations are used selectively to fit the site's aesthetic without being distracting. I used `IntersectionObserver` in `animate.js`, with two animation styles:
+The front page opens with my projects, so employers can see my work straight away. The first project in the order set in WordPress gets the full width, the next two share a row and the rest sit three to a row.
 
-- **Fade in left/fade out right:** This is applied to the subsections in the right-hand column of the About section
-- **Fade in up/fade out down:** This is applied to project cards on the front page and the info subsections in the single project post hero section
+Each project page is built from the same post data in `content.php`:
 
-Animation classes are defined in `animations.css` and toggled in `animate.js`. I wrapped them in `@media (scripting: enabled) and (prefers-reduced-motion: no-preference)`. This means users who prefer reduced motion don't get any animations, and the content is still visible if JavaScript is turned off
+- **Contents List:** `jpt_get_project_content()` in `helpers.php` adds an ID to each section heading and returns the headings, which are used to build the contents list. It only shows when there are three or more sections, and it stays in view while scrolling on desktop
+- **Screenshot Grid:** The same function links each screenshot to its full-size image, so screenshots can be shown as a compact grid without needing a lightbox script
+- **Next Project:** `jpt_get_next_project()` links each project to the next one, in the same order as the front page
+
+### 🎬 Animations & Page Transitions
+
+Animations are used selectively to fit the site's aesthetic without being distracting:
+
+- **Page Transitions:** When opening a project, its image grows from the card into the project page. This uses CSS cross-document view transitions, so it doesn't need any JavaScript. Browsers that don't support it load the page normally
+- **Fade In Up:** Project cards fade in once as they scroll into view, using `IntersectionObserver` in `animate.js`. The first project doesn't fade in, so the main image isn't delayed
+
+The styles are in `animations.css`. Users who prefer reduced motion don't get any animations, and the content is still visible if JavaScript is turned off.
 
 ### 📈 Performance Optimisations
 
@@ -57,7 +67,7 @@ Animation classes are defined in `animations.css` and toggled in `animate.js`. I
 - **Dequeuing Gutenberg Styles:** WordPress ships block editor styles that I didn't need since I developed a classic theme. Therefore, I dequeued them to reduce unnecessary bloat
 - **Enqueued Stylesheets > `@import`:** Instead of importing all styles into `main.css` with `@import` (which has known performance issues), I enqueued each stylesheet in `enqueue.php`
 - **Cache Busting:** Each stylesheet and script uses its last modified time as its version with `filemtime()`. Browsers can cache the files for a long time, but visitors still get the latest version whenever I change one
-- **Image Optimisation:** I converted PNGs to WebPs, this reduces file sizes. Post thumbnails use `loading="eager"`, `fetchpriority="high"` and `decoding="sync"` to prioritise loading since it's above the fold
+- **Image Optimisation:** I converted PNGs to WebPs, this reduces file sizes. The main image on each page uses `loading="eager"` and `fetchpriority="high"` to prioritise loading, and the other project images are lazy loaded. The `sizes` attribute matches the layout, so browsers can download the right size for each screen
 
 ## ⚠️ Challenges
 
