@@ -4,16 +4,29 @@ footer {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 1.5rem;
   width: 100%;
 }
 
-footer a {
+.jpt-footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.jpt-footer-col > a {
   width: fit-content;
 }
 
 @media (min-width: 800px) {
   footer {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 3rem;
     padding: 2rem;
+  }
+
+  .jpt-footer-col:last-child {
+    align-items: flex-end;
   }
 }

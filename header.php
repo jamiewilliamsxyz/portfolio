@@ -13,25 +13,17 @@
 
 		<div class="jpt-header-col">
 			<?php if ( is_front_page() ) : ?>
-				<h1><?php bloginfo( 'name' ); ?> <span class="jpt-heading-emoji">💻</span></h1>
+				<h1><?php bloginfo( 'name' ); ?> <span class="jpt-heading-emoji" aria-hidden="true">💻</span></h1>
+				<p class="jpt-header-tagline"><?php bloginfo( 'description' ); ?></p>
+				<?php if ( get_field( 'jpt_intro' ) ) : ?>
+					<p class="jpt-header-intro"><?php echo esc_html( get_field( 'jpt_intro' ) ); ?></p>
+				<?php endif; ?>
 			<?php else : ?>
-				<p class="jpt-header-title"><?php bloginfo( 'name' ); ?> <span class="jpt-heading-emoji">💻</span></p>
+				<p class="jpt-header-title"><?php bloginfo( 'name' ); ?> <span class="jpt-heading-emoji" aria-hidden="true">💻</span></p>
+				<p><?php bloginfo( 'description' ); ?></p>
 			<?php endif; ?>
-
-			<p><?php bloginfo( 'description' ); ?></p>
-
-			<nav>
-				<?php
-				wp_nav_menu(
-					array(
-						'theme_location' => 'jpt-header-menu',
-						'menu_class'     => 'jpt-header-menu',
-						'fallback_cb'    => false,
-						'container'      => false,
-					)
-				)
-				?>
-			</nav>
 		</div>
+
+		<nav class="jpt-header-nav" aria-label="Main"><?php jpt_print_menu(); ?></nav>
 	</header>
 	<hr />

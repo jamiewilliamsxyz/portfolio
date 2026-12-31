@@ -140,8 +140,16 @@ function jpt_add_fields() {
 	acf_add_local_field_group(
 		array(
 			'key'            => 'group_jpt_home',
-			'title'          => 'About Section',
+			'title'          => 'Home Page',
 			'fields'         => array(
+				array(
+					'key'          => 'field_jpt_intro',
+					'label'        => 'Intro',
+					'name'         => 'jpt_intro',
+					'type'         => 'textarea',
+					'instructions' => 'Shown under the tagline at the top of the page',
+					'rows'         => 2,
+				),
 				array(
 					'key'          => 'field_jpt_story',
 					'label'        => 'My Story',
