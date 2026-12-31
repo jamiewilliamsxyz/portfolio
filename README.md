@@ -40,6 +40,12 @@ I can update the site from the WordPress admin without editing code. Everything 
 
 Saving also clears the page cache in `cache.php`, so changes show up straight away.
 
+### 📌 Sticky Header
+
+A slim header stays at the top of every page, so visitors can always get to my projects, about section and contact links. It uses `position: sticky`, and `scroll-padding-top` stops it from covering a heading when a link jumps to it.
+
+On the front page, my name and photo are already in the intro, so the header's copy is hidden at first and fades in on scroll. This uses a CSS scroll-driven animation in `animations.css` instead of JavaScript. Browsers that don't support it show the name all the time.
+
 ### 🖼️ Project-First Layout
 
 The front page opens with my projects, so employers can see my work straight away. They sit two to a row in the order set in WordPress, so the first two are visible straight away on most laptops.
@@ -55,7 +61,7 @@ Each project page is built from the same post data in `content.php`:
 
 I use three main link styles, so it's clear what can be clicked:
 
-- **Text Links:** Links among text are always underlined
+- **Text Links:** Links among text are always underlined, except in the front page intro, where they're underlined on hover
 - **Menu Links:** Links in menus and lists are underlined on hover, since their position already shows that they're links
 - **Block Links:** Project cards are clickable as a whole, using one link that's stretched over the card. This means screen readers only read out the project title as the link
 
@@ -68,7 +74,7 @@ Animations are used selectively to fit the site's aesthetic without being distra
 - **Page Transitions:** When opening a project, its image grows from the card into the project page. This uses CSS cross-document view transitions, so it doesn't need any JavaScript. Browsers that don't support it load the page normally
 - **Fade In Up:** Project cards fade in once as they scroll into view, using `IntersectionObserver` in `animate.js`. The first two projects don't fade in, so the images at the top aren't delayed
 
-The styles are in `animations.css`. Users who prefer reduced motion don't get any animations, and the content is still visible if JavaScript is turned off.
+The styles are in `animations.css`. Users who prefer reduced motion don't get any movement, only the fade in the header, and the content is still visible if JavaScript is turned off.
 
 ### 📈 Performance Optimisations
 
