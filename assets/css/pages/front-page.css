@@ -67,6 +67,20 @@
   width: fit-content;
 }
 
+.jpt-about-item a {
+  color: inherit;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--jpt-colour-link);
+  }
+}
+
+.jpt-about-item a[target="_blank"]::after {
+  content: none;
+  content: "" / " (opens in a new tab)";
+}
+
 .jpt-my-story-content {
   gap: 1rem;
   line-height: 1.6;
