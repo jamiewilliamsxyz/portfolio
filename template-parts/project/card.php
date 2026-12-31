@@ -1,28 +1,22 @@
 <?php
 $date       = get_field( 'jpt_date' );
 $tech_stack = get_the_terms( get_the_ID(), 'jpt_technology' );
-$is_lead    = 0 === $args['position'];
-$img_width  = $args['position'] < 3 ? '464px' : '299px';
+$is_top     = $args['position'] < 2;
 $img_attrs  = array(
 	'alt'     => '',
-	'loading' => 'lazy',
-	'sizes'   => '(min-width: 1024px) ' . $img_width . ', (min-width: 800px) 50vw, calc(100vw - 4rem)',
+	'loading' => $is_top ? 'eager' : 'lazy',
+	'sizes'   => '(min-width: 1024px) 464px, (min-width: 800px) calc(50vw - 3rem), calc(100vw - 4rem)',
 );
 
-if ( $is_lead ) {
-	$img_attrs = array(
-		'alt'           => '',
-		'loading'       => 'eager',
-		'fetchpriority' => 'high',
-		'sizes'         => '(min-width: 1024px) 960px, calc(100vw - 4rem)',
-	);
+if ( 0 === $args['position'] ) {
+	$img_attrs['fetchpriority'] = 'high';
 }
 ?>
 
-<article id="post-<?php the_ID(); ?>" <?php post_class( $is_lead ? 'jpt-card' : 'jpt-card jpt-observe' ); ?>>
-	<div class="jpt-card-content-wrapper<?php echo $is_lead ? '' : ' jpt-fade-in-up'; ?>">
+<article id="post-<?php the_ID(); ?>" <?php post_class( $is_top ? 'jpt-card' : 'jpt-card jpt-observe' ); ?>>
+	<div class="jpt-card-content-wrapper jpt-block-link<?php echo $is_top ? '' : ' jpt-fade-in-up'; ?>">
 		<?php if ( has_post_thumbnail() ) : ?>
-			<div class="jpt-card-img" style="view-transition-name: jpt-project-<?php the_ID(); ?>">
+			<div class="jpt-card-img jpt-block-link-img" style="view-transition-name: jpt-project-<?php the_ID(); ?>">
 				<?php the_post_thumbnail( 'full', $img_attrs ); ?>
 			</div>
 		<?php endif; ?>

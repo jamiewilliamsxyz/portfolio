@@ -43,19 +43,6 @@
   padding-left: 2rem;
 }
 
-.jpt-rich-text a {
-  font-size: inherit;
-  background-size: 100% 1px;
-
-  &:hover {
-    opacity: 0.7;
-  }
-
-  &:active {
-    opacity: 0.5;
-  }
-}
-
 .jpt-rich-text pre {
   margin-bottom: 1rem;
 }

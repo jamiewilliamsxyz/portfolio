@@ -34,6 +34,23 @@ a {
   }
 }
 
+/* Links Among Text */
+.jpt-rich-text a,
+.jpt-about-subsection a {
+  font-size: inherit;
+  background-size: 100% 1px;
+
+  &:hover {
+    background-size: 100% 2px;
+  }
+}
+
+/* Links That Open In A New Tab */
+a[target="_blank"]::after {
+  content: "\00a0↗";
+  content: "\00a0↗" / " (opens in a new tab)";
+}
+
 p,
 h1,
 h2,
@@ -64,7 +81,6 @@ h1,
 h2,
 h3,
 .jpt-header-title,
-.jpt-footer-title,
 .wp-caption-text {
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -81,23 +97,16 @@ h2 {
 }
 
 h2,
-h3,
-.jpt-footer-title {
+h3 {
   font-weight: 500;
 }
 
-h3,
-.jpt-footer-title {
+h3 {
   font-size: 1.275rem;
 }
 
 h3 {
   color: var(--jpt-colour-subheading);
-}
-
-.jpt-footer-title {
-  color: var(--jpt-colour-text);
-  font-family: var(--jpt-font-heading);
 }
 
 .wp-caption-text,

@@ -7,11 +7,10 @@
 /* Projects */
 .jpt-projects {
   display: grid;
-  gap: 3rem 2rem;
+  gap: 3.5rem 2rem;
 }
 
 .jpt-card-content-wrapper {
-  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -19,18 +18,11 @@
 
 .jpt-card-img {
   margin-bottom: 0.5rem;
-  border: 1px solid var(--jpt-colour-subdivider);
-  border-radius: 8px;
-  overflow: hidden;
 }
 
 .jpt-card-img img {
-  width: 100%;
-  height: auto;
   aspect-ratio: 1.9;
-  object-fit: cover;
   object-position: top left;
-  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .jpt-card-title-date-container {
@@ -40,45 +32,10 @@
   gap: 1.5rem;
 }
 
-.jpt-card h3 a {
-  color: inherit;
-  font-size: inherit;
-}
-
-.jpt-card h3 a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-.jpt-card h3 a:focus-visible {
-  outline: none;
-}
-
-.jpt-card-content-wrapper:has(a:focus-visible) {
-  outline: 2px solid var(--jpt-colour-link);
-  outline-offset: 8px;
-  border-radius: 2px;
-}
-
-.jpt-card p {
-  max-width: var(--jpt-reading-width);
-}
-
-.jpt-card:first-child img {
-  aspect-ratio: 16 / 9;
-}
-
-.jpt-card:first-child h3 {
+.jpt-card h3 {
   font-family: var(--jpt-font-heading);
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   color: var(--jpt-colour-heading);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .jpt-card-content-wrapper:hover img {
-    transform: scale(1.02);
-  }
 }
 
 /* About */
@@ -106,20 +63,6 @@
   width: fit-content;
 }
 
-.jpt-about-item a {
-  font-size: inherit;
-  color: inherit;
-  background-size: 100% 1px;
-
-  &:hover {
-    opacity: 0.7;
-  }
-
-  &:active {
-    opacity: 0.5;
-  }
-}
-
 .jpt-my-story-content {
   gap: 1rem;
   line-height: 1.6;
@@ -127,20 +70,7 @@
 
 @media (min-width: 800px) {
   .jpt-projects {
-    grid-template-columns: repeat(6, 1fr);
-  }
-
-  .jpt-card {
-    grid-column: span 2;
-  }
-
-  .jpt-card:first-child {
-    grid-column: 1 / -1;
-  }
-
-  .jpt-card:nth-child(2),
-  .jpt-card:nth-child(3) {
-    grid-column: span 3;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .jpt-about-container {
