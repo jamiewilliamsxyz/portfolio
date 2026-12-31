@@ -4,75 +4,94 @@ $date         = get_field( 'jpt_date' );
 $github_url   = get_field( 'jpt_github_url' );
 $github_url_2 = get_field( 'jpt_github_url_2' );
 $live_url     = get_field( 'jpt_live_url' );
-$content      = get_field( 'jpt_content' );
+$next_project = jpt_get_next_project();
+
+list( $content, $headings ) = jpt_get_project_content();
 ?>
 
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'jpt-post' ); ?>>
-	<section class="jpt-post-hero">
-		<a class="jpt-project-back-home-link" href="<?php echo esc_url( get_home_url() ); ?>">← Home</a>
+	<a class="jpt-project-back-home-link" href="<?php echo esc_url( home_url( '/' ) ); ?>">← Home</a>
 
-		<div>
-			<h1><?php the_title(); ?></h1>
+	<div>
+		<h1><?php the_title(); ?></h1>
 
-			<?php if ( $date ) : ?>
-				<p class="jpt-subtext"><?php echo esc_html( $date ); ?></p>
-			<?php endif; ?>
-		</div>
+		<?php if ( $date ) : ?>
+			<p class="jpt-subtext"><?php echo esc_html( $date ); ?></p>
+		<?php endif; ?>
 
-		<?php
-		the_post_thumbnail(
-			'full',
-			array(
-				'class'         => 'jpt-project-thumb',
-				'loading'       => 'eager',
-				'fetchpriority' => 'high',
-				'decoding'      => 'sync',
-			)
-		);
-		?>
+		<div class="jpt-project-intro"><?php the_excerpt(); ?></div>
+	</div>
 
-		<div class="jpt-project-info">
-			<div class="jpt-observe">
-				<div class="jpt-project-info-block jpt-fade-in-up">
-					<h2>Description</h2>
-					<?php the_excerpt(); ?>
-				</div>
-			</div>
+	<?php
+	the_post_thumbnail(
+		'full',
+		array(
+			'class'         => 'jpt-project-thumb',
+			'style'         => 'view-transition-name: jpt-project-' . get_the_ID(),
+			'loading'       => 'eager',
+			'fetchpriority' => 'high',
+			'decoding'      => 'sync',
+			'sizes'         => '(min-width: 1024px) 960px, calc(100vw - 4rem)',
+		)
+	);
+	?>
 
-			<?php
-			if ( ! is_wp_error( $tech_stack ) && ! empty( $tech_stack ) ) :
-				?>
-				<div class="jpt-observe">
-					<div class="jpt-project-info-block jpt-fade-in-up">
-						<h2>Tech Stack</h2>
-
-						<ul class="jpt-project-tech">
-							<?php foreach ( $tech_stack as $tech ) : ?>
-								<li><?php echo esc_html( $tech->name ); ?></li>
-							<?php endforeach; ?>
-						</ul>
-					</div>
-				</div>
+	<div class="jpt-project-body">
+		<aside class="jpt-project-details">
+			<div class="jpt-project-links">
+				<h2>Links</h2>
 				<?php
-			endif;
-			?>
-
-			<div class="jpt-observe">
-				<div class="jpt-project-info-block jpt-fade-in-up">
-					<h2>Links</h2>
-					<?php
-					jpt_print_link( $live_url, 'Live Site ↗' );
-					jpt_print_link( $github_url, 'GitHub ↗' );
-					jpt_print_link( $github_url_2, 'GitHub 2 ↗' );
-					?>
-				</div>
+				jpt_print_link( $live_url, 'Live Site ↗' );
+				jpt_print_link( $github_url, 'GitHub ↗' );
+				jpt_print_link( $github_url_2, 'GitHub 2 ↗' );
+				?>
 			</div>
-		</div>
-	</section>
+
+			<?php if ( ! is_wp_error( $tech_stack ) && ! empty( $tech_stack ) ) : ?>
+				<div>
+					<h2>Tech Stack</h2>
+
+					<ul class="jpt-inline-list">
+						<?php foreach ( $tech_stack as $tech ) : ?>
+							<li><?php echo esc_html( $tech->name ); ?></li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+			<?php endif; ?>
+
+			<?php if ( count( $headings ) > 2 ) : ?>
+				<nav aria-labelledby="contents">
+					<h2 id="contents">Contents</h2>
+
+					<ul>
+						<?php foreach ( $headings as $heading_id => $heading ) : ?>
+							<li><a href="#<?php echo esc_attr( $heading_id ); ?>"><?php echo esc_html( $heading ); ?></a></li>
+						<?php endforeach; ?>
+					</ul>
+				</nav>
+			<?php endif; ?>
+		</aside>
+
+		<div class="jpt-rich-text jpt-project-content"><?php echo wp_kses_post( $content ); ?></div>
+	</div>
 
 	<hr />
 
-	<section class="jpt-rich-text">
-		<div><?php echo wp_kses_post( $content ); ?></div>
-	</section>
+	<a class="jpt-next-project" href="<?php the_permalink( $next_project ); ?>">
+		<div>
+			<p class="jpt-subtext">Next project</p>
+			<p class="jpt-next-project-title"><?php echo esc_html( get_the_title( $next_project ) ); ?></p>
+		</div>
+		<?php
+		echo get_the_post_thumbnail(
+			$next_project,
+			'medium_large',
+			array(
+				'alt'     => '',
+				'loading' => 'lazy',
+				'sizes'   => '(min-width: 800px) 256px, 128px',
+			)
+		);
+		?>
+	</a>
 </article>
