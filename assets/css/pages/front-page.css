@@ -59,6 +59,10 @@
   gap: 0.75rem;
 }
 
+.jpt-about-subsection a {
+  font-size: inherit;
+}
+
 .jpt-about-subsection > a {
   width: fit-content;
 }
