@@ -42,20 +42,31 @@ Saving also clears the page cache in `cache.php`, so changes show up straight aw
 
 ### 🖼️ Project-First Layout
 
-The front page opens with my projects, so employers can see my work straight away. The first project in the order set in WordPress gets the full width, the next two share a row and the rest sit three to a row.
+The front page opens with my projects, so employers can see my work straight away. They sit two to a row in the order set in WordPress, so the first two are visible straight away on most laptops.
 
 Each project page is built from the same post data in `content.php`:
 
 - **Contents List:** `jpt_get_project_content()` in `helpers.php` adds an ID to each section heading and returns the headings, which are used to build the contents list. It only shows when there are three or more sections, and it stays in view while scrolling on desktop
-- **Screenshot Grid:** The same function links each screenshot to its full-size image, so screenshots can be shown as a compact grid without needing a lightbox script
+- **Screenshot Grid:** The same function links each screenshot to its full-size image, so screenshots can be shown as a compact grid
+- **Lightbox:** Clicking a screenshot opens it in a native `<dialog>`, using a small script in `lightbox.js`. Visitors can move between screenshots with the buttons or arrow keys. If JavaScript is turned off, the link opens the image file instead
 - **Next Project:** `jpt_get_next_project()` links each project to the next one, in the same order as the front page
+
+### 🔗 Links
+
+I use three link styles, so it's always clear what can be clicked:
+
+- **Text Links:** Links among text are always underlined
+- **Menu Links:** Links in menus and lists are underlined on hover, since their position already shows that they're links
+- **Block Links:** Project cards are clickable as a whole, using one link that's stretched over the card. This means screen readers only read out the project title as the link
+
+Links that open in a new tab end with an arrow. It's added in `typography.css` to any link with `target="_blank"`, with alternative text for screen readers.
 
 ### 🎬 Animations & Page Transitions
 
 Animations are used selectively to fit the site's aesthetic without being distracting:
 
 - **Page Transitions:** When opening a project, its image grows from the card into the project page. This uses CSS cross-document view transitions, so it doesn't need any JavaScript. Browsers that don't support it load the page normally
-- **Fade In Up:** Project cards fade in once as they scroll into view, using `IntersectionObserver` in `animate.js`. The first project doesn't fade in, so the main image isn't delayed
+- **Fade In Up:** Project cards fade in once as they scroll into view, using `IntersectionObserver` in `animate.js`. The first two projects don't fade in, so the images at the top aren't delayed
 
 The styles are in `animations.css`. Users who prefer reduced motion don't get any animations, and the content is still visible if JavaScript is turned off.
 
@@ -67,7 +78,7 @@ The styles are in `animations.css`. Users who prefer reduced motion don't get an
 - **Dequeuing Gutenberg Styles:** WordPress ships block editor styles that I didn't need since I developed a classic theme. Therefore, I dequeued them to reduce unnecessary bloat
 - **Enqueued Stylesheets > `@import`:** Instead of importing all styles into `main.css` with `@import` (which has known performance issues), I enqueued each stylesheet in `enqueue.php`
 - **Cache Busting:** Each stylesheet and script uses its last modified time as its version with `filemtime()`. Browsers can cache the files for a long time, but visitors still get the latest version whenever I change one
-- **Image Optimisation:** I converted PNGs to WebPs, this reduces file sizes. The main image on each page uses `loading="eager"` and `fetchpriority="high"` to prioritise loading, and the other project images are lazy loaded. The `sizes` attribute matches the layout, so browsers can download the right size for each screen
+- **Image Optimisation:** I converted PNGs to WebPs, this reduces file sizes. The main image on each page uses `loading="eager"` and `fetchpriority="high"` to prioritise loading, and the project images further down are lazy loaded. The `sizes` attribute matches the layout, so browsers can download the right size for each screen
 
 ## ⚠️ Challenges
 
