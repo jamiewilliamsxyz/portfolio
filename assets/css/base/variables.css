@@ -7,7 +7,8 @@
   );
 
   /* Layout */
-  --jpt-max-width: 832px;
+  --jpt-max-width: 1024px;
+  --jpt-reading-width: 42rem;
 
   /* Fonts */
   --jpt-font-heading: "Playfair Display", serif;

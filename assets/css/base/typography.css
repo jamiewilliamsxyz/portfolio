@@ -44,6 +44,17 @@ h4 {
 
 h1,
 h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
 .jpt-header-title {
   color: var(--jpt-colour-heading);
   font-family: var(--jpt-font-heading);
@@ -65,7 +76,6 @@ h1,
 }
 
 h1,
-.jpt-header-title,
 h2 {
   font-size: 2.025rem;
 }
@@ -121,7 +131,22 @@ kbd {
   background-color: var(--jpt-colour-secondary-bg);
   border-radius: 4px;
   padding: 0.125rem 0.375rem;
-  margin: 0 0.125rem;
+}
+
+pre {
+  padding: 1rem 1.25rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.jpt-inline-list {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.35em;
+}
+
+.jpt-inline-list li:not(:last-child)::after {
+  content: ",";
 }
 
 .jpt-heading-emoji {

@@ -1,3 +1,8 @@
+.jpt-rich-text {
+  max-width: var(--jpt-reading-width);
+  line-height: 1.6;
+}
+
 .jpt-rich-text hr {
   margin: 3rem 0;
 }
@@ -39,11 +44,10 @@
 }
 
 .jpt-rich-text a {
-  font-size: 1.15rem;
-  transition: opacity 175ms ease;
+  font-size: inherit;
+  background-size: 100% 1px;
 
   &:hover {
-    background-size: 0;
     opacity: 0.7;
   }
 
@@ -53,7 +57,7 @@
 }
 
 .jpt-rich-text pre {
-  overflow-x: auto;
+  margin-bottom: 1rem;
 }
 
 .jpt-rich-text .wp-caption {
